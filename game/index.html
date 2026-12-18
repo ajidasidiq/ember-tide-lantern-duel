@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — Lantern Duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage" aria-label="Ember and Tide lantern duel table">
+  <header id="topbar">
+    <div class="brand">🏮 EMBER <span class="brand-amp">&amp;</span> TIDE</div>
+    <div id="round-banner" class="top-stat">ROUND 1</div>
+    <div id="score-banner" class="top-stat">SCORE 0 · WON 0</div>
+    <div id="deck-banner" class="top-stat">DECK 22</div>
+    <button id="sound-button" class="top-button" type="button">SOUND ON (M)</button>
+  </header>
+
+  <section id="rival-zone" aria-label="Rival Wren">
+    <div class="duelist-panel rival-panel">
+      <div class="duelist-face rival-face" aria-hidden="true">🦉</div>
+      <div class="duelist-name">WREN</div>
+      <div class="duelist-title">Lantern-keeper</div>
+      <div class="life-track"><div id="rival-life-fill" class="life-fill"></div></div>
+      <div class="life-row"><span class="heart">♥</span><span id="rival-life-label">24 / 24</span><span id="rival-shield" class="shield-badge"></span></div>
+    </div>
+    <div id="rival-hand" class="hand rival-hand" aria-label="Wren's hand, face up"></div>
+    <div id="intent-panel" aria-live="polite">
+      <div class="intent-label">⚠ WREN'S INTENT</div>
+      <div id="intent-text">—</div>
+      <div id="intent-hint">—</div>
+    </div>
+  </section>
+
+  <section id="arena" aria-label="Clash arena">
+    <div id="rival-played" class="played-row"></div>
+    <div id="arena-centre">
+      <div id="versus-badge">VS</div>
+      <div id="clash-message">Read her telegraph, then commit your lanterns.</div>
+    </div>
+    <div id="player-played" class="played-row"></div>
+  </section>
+
+  <section id="player-zone" aria-label="Your side of the table">
+    <div class="duelist-panel player-panel">
+      <div class="duelist-face player-face" aria-hidden="true">🦊</div>
+      <div class="duelist-name">YOU</div>
+      <div class="duelist-title">Spark-chaser</div>
+      <div class="life-track"><div id="player-life-fill" class="life-fill"></div></div>
+      <div class="life-row"><span class="heart">♥</span><span id="player-life-label">24 / 24</span><span id="player-shield" class="shield-badge"></span></div>
+      <div class="energy-label">ENERGY</div>
+      <div id="energy-orbs" aria-label="Energy orbs"></div>
+    </div>
+    <div id="player-column">
+      <div id="combo-preview" aria-live="polite"></div>
+      <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+    </div>
+    <div id="action-panel">
+      <button id="play-button" type="button">⚔ CLASH!<span class="button-sub">Enter</span></button>
+      <button id="clear-button" type="button">Clear picks<span class="button-sub">Esc</span></button>
+      <div class="keys-help">Keys <b>1–6</b> pick · <b>Enter</b> clash<br><b>R</b> restart · <b>M</b> sound</div>
+    </div>
+  </section>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="overlay-card title-card">
+      <div class="title-lanterns" aria-hidden="true">🏮 🏮 🏮</div>
+      <h1>EMBER <span class="brand-amp">&amp;</span> TIDE</h1>
+      <p class="title-sub">A LANTERN DUEL AGAINST WREN THE KEEPER</p>
+      <div class="suit-cycle" aria-label="Suit counter cycle">
+        <span class="cycle-chip suit-chip-ember">▲ EMBER</span><span class="cycle-arrow">beats</span>
+        <span class="cycle-chip suit-chip-grove">◆ GROVE</span><span class="cycle-arrow">beats</span>
+        <span class="cycle-chip suit-chip-gale">■ GALE</span><span class="cycle-arrow">beats</span>
+        <span class="cycle-chip suit-chip-tide">● TIDE</span><span class="cycle-arrow">beats</span>
+        <span class="cycle-chip suit-chip-ember">▲ EMBER</span>
+      </div>
+      <p class="how-to">Wren <b>telegraphs</b> her suit and power every round — her hand is face-up, so read it.
+      Pick <b>1–3 lanterns</b> within your energy: pairs, runs, flushes and <b>counters (+5)</b> stack.
+      The stronger combo wounds by the margin and grants its suit gift — burn, shield, draw or heal.
+      First to snuff the other's <b>24 life</b> wins the night.</p>
+      <button id="start-button" type="button">▶ LIGHT THE LANTERNS</button>
+      <p class="title-keys">Mouse or keys 1–6 to pick · Enter to clash · R restart · M sound</p>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="overlay-card end-card">
+      <div id="end-emoji" aria-hidden="true">🏆</div>
+      <h1 id="end-title">YOU WIN!</h1>
+      <p id="end-line">Wren's lanterns gutter out. The night is yours.</p>
+      <div id="end-stats"></div>
+      <button id="again-button" type="button">↻ DUEL AGAIN (R)</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
